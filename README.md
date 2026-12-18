@@ -71,3 +71,10 @@ npm run dev
 No backend, execute `.venv/Scripts/python.exe manage.py test` no Windows ou `.venv/bin/python manage.py test` no Linux. No frontend, use `npm ci` para reinstalar as dependências e `npm run build` para gerar dist. O proxy de desenvolvimento precisa de configuração equivalente no servidor de produção.
 
 Projeto local com DEBUG ativo e servidor de desenvolvimento. Use dados fictícios. Para simular um celular, abra o modo responsivo do navegador. Antes de publicar, configure servidor de produção, segredo externo, DEBUG=False, hosts, HTTPS, cookies seguros, estáticos, backups e revisão de permissões. Para trocar de banco, instale o driver, configure DATABASES no core/settings.py, aplique as migrações em um banco vazio e transfira e valide os dados separadamente. Faça uma cópia do SQLite antes. A troca de configuração sozinha não copia registros.
+
+## Produção (exemplo: ecoreport.shop)
+
+O app roda com gunicorn atrás do nginx. No servidor: `GB_PRODUCAO=1 GB_DOMINIO=seudominio.com` ativa DEBUG desligado, hosts e origens CSRF só do domínio, cookies seguros e cabeçalho de proxy HTTPS. O nginx serve `frontend/dist` (gerado com `npm run build`) e `backend/staticfiles` (`manage.py collectstatic`) e encaminha `/api/` e `/admin` para o gunicorn em 127.0.0.1:8097. O certificado HTTPS é do Let's Encrypt (certbot).
+
+Para atualizar: `git pull` em `~/gracie-maracana`, `pip install -r backend/requirements.txt`, `manage.py migrate` e `collectstatic`, envie o novo `frontend/dist` e reinicie com `systemctl --user restart gracie-maracana`. Para trocar a senha de uma conta: `manage.py changepassword USUARIO` no servidor.
+
