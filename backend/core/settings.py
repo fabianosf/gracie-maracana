@@ -133,4 +133,15 @@ CSRF_TRUSTED_ORIGINS = ['http://127.0.0.1:5173', 'http://localhost:5173']
 if os.environ.get('GB_IP_REDE'):
     ALLOWED_HOSTS += ['127.0.0.1', 'localhost', os.environ['GB_IP_REDE']]
     CSRF_TRUSTED_ORIGINS.append('http://' + os.environ['GB_IP_REDE'] + ':5173')
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+# Produção (nginx + gunicorn): GB_PRODUCAO=1 e GB_DOMINIO=exemplo.com.br
+if os.environ.get('GB_PRODUCAO'):
+    DOMINIO = os.environ['GB_DOMINIO']
+    DEBUG = False
+    ALLOWED_HOSTS = [DOMINIO, 'www.' + DOMINIO]
+    CSRF_TRUSTED_ORIGINS = ['https://' + DOMINIO]
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_HSTS_SECONDS = 2592000
 TEMPLATES[0]['DIRS'] = [BASE_DIR / 'dojo/templates']
