@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} | Gracie Barra Maracanã{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<link rel="icon" href="{% static 'dojo/logo.webp' %}">
+<style>
+html[data-theme],:root{--header-bg:#191b22;--header-color:#fff;--header-link-color:#fff;--primary:#a42126;--secondary:#272932;--breadcrumbs-bg:#343640;--breadcrumbs-fg:#fff;--breadcrumbs-link-fg:#fdf3ed;--button-bg:#ae2329;--default-button-bg:#bc242a;--button-hover-bg:#83191d;--default-button-hover-bg:#911d24}
+#header{padding-block:15px}#branding a{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:650}
+#branding img{border-radius:50%}.module{border-radius:10px;overflow:hidden}
+</style>{% endblock %}
+{% block branding %}<a href="{% url 'admin:index' %}"><img width="46" src="{% static 'dojo/logo.webp' %}" alt="">Gracie Barra · Maracanã</a>{% endblock %}
